@@ -1,0 +1,34 @@
+server:
+  port: 8081
+  error:
+    include-message: always   # so the frontend can show "Invalid email or password" etc.
+
+spring:
+  application:
+    name: identity-service
+  datasource:
+    # Env vars are set by docker-compose; the defaults let you run it directly from an IDE.
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/sahajsetu_identity}
+    username: ${DB_USER:sahajsetu}
+    password: ${DB_PASSWORD:sahajsetu}
+  jpa:
+    hibernate:
+      ddl-auto: update   # fine for now; Flyway migrations are a Phase 3 hardening item
+    open-in-view: false
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP:localhost:9092}
+    consumer:
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      auto-offset-reset: earliest   # a fresh consumer group catches up on missed events
+
+sahajsetu:
+  jwt:
+    # HMAC secret shared by all services so each can validate tokens locally
+    # (Phase 2 moves validation to the API Gateway). Override in production!
+    secret: ${JWT_SECRET:change-me-in-production-this-is-a-dev-only-secret-key!}
+    expiry-minutes: ${JWT_EXPIRY_MINUTES:120}
+  internal:
+    # Simple shared token for service-to-service calls (e.g. document-service
+    # pushing extracted fields into the profile). Phase 2: mTLS / gateway.
+    token: ${INTERNAL_TOKEN:dev-internal-token}

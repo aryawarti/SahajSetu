@@ -1,0 +1,57 @@
+{
+  "serviceId": "income-certificate",
+  "domain": "certificates",
+  "issuesDocumentType": "income_certificate",
+  "deadline": null,
+  "labels": {
+    "name_en": "Income Certificate",
+    "name_hi": "आय प्रमाण पत्र",
+    "description_en": "Official certificate of your family's annual income, issued by the district revenue department. Needed for scholarships, fee concessions and many welfare schemes.",
+    "description_hi": "जिला राजस्व विभाग द्वारा जारी आपके परिवार की वार्षिक आय का आधिकारिक प्रमाण पत्र। छात्रवृत्ति, शुल्क में छूट और कई कल्याणकारी योजनाओं के लिए आवश्यक।"
+  },
+  "eligibilityRules": [
+    {
+      "field": "state",
+      "op": "exists",
+      "value": null,
+      "reason_en": "You must be a resident of the state where you are applying; we need your state of residence.",
+      "reason_hi": "आपको उस राज्य का निवासी होना चाहिए जहाँ आप आवेदन कर रहे हैं; हमें आपके निवास राज्य की जानकारी चाहिए।"
+    },
+    {
+      "field": "annualIncome",
+      "op": "exists",
+      "value": null,
+      "reason_en": "Your family's annual income must be declared, supported by an income proof document.",
+      "reason_hi": "आपके परिवार की वार्षिक आय घोषित होनी चाहिए, जिसके समर्थन में आय प्रमाण दस्तावेज़ आवश्यक है।"
+    }
+  ],
+  "requiredDocuments": [
+    { "type": "aadhaar", "name_en": "Aadhaar Card", "name_hi": "आधार कार्ड" },
+    { "type": "income_proof", "name_en": "Income proof (salary slip / employer letter / self-declaration)", "name_hi": "आय प्रमाण (वेतन पर्ची / नियोक्ता पत्र / स्व-घोषणा)" },
+    { "type": "residence_proof", "name_en": "Residence proof (ration card / utility bill)", "name_hi": "निवास प्रमाण (राशन कार्ड / उपयोगिता बिल)" },
+    { "type": "photo", "name_en": "Passport-size photograph", "name_hi": "पासपोर्ट आकार का फोटो" }
+  ],
+  "processSteps": [
+    { "step": 1, "text_en": "Gather the documents in your checklist below.", "text_hi": "नीचे दी गई चेकलिस्ट के दस्तावेज़ इकट्ठा करें।" },
+    { "step": 2, "text_en": "Review the pre-filled application form and correct anything that looks wrong.", "text_hi": "पहले से भरे फॉर्म की जाँच करें और कोई गलती हो तो सुधारें।" },
+    { "step": 3, "text_en": "Submit at your state's e-District portal or the Tehsil / SDM office, along with the documents.", "text_hi": "अपने राज्य के ई-डिस्ट्रिक्ट पोर्टल या तहसील / एसडीएम कार्यालय में दस्तावेज़ों सहित जमा करें।" },
+    { "step": 4, "text_en": "Pay the nominal fee and keep the acknowledgement receipt; the certificate is typically issued within 7–15 working days.", "text_hi": "मामूली शुल्क जमा करें और पावती रसीद रखें; प्रमाण पत्र सामान्यतः 7–15 कार्य दिवसों में जारी होता है।" }
+  ],
+  "formSchema": [
+    { "key": "applicantName", "label_en": "Applicant full name", "label_hi": "आवेदक का पूरा नाम", "type": "text", "profileField": "name", "required": true },
+    { "key": "fatherOrHusbandName", "label_en": "Father's / Husband's name", "label_hi": "पिता / पति का नाम", "type": "text", "profileField": "fatherName", "required": true },
+    { "key": "dateOfBirth", "label_en": "Date of birth", "label_hi": "जन्म तिथि", "type": "date", "profileField": "dob", "required": true },
+    { "key": "address", "label_en": "Residential address", "label_hi": "आवासीय पता", "type": "textarea", "profileField": "address", "required": true },
+    { "key": "state", "label_en": "State", "label_hi": "राज्य", "type": "text", "profileField": "state", "required": true },
+    { "key": "annualIncome", "label_en": "Annual family income (₹)", "label_hi": "वार्षिक पारिवारिक आय (₹)", "type": "number", "profileField": "annualIncome", "required": true },
+    { "key": "incomeSource", "label_en": "Main source of income", "label_hi": "आय का मुख्य स्रोत", "type": "text", "profileField": "incomeSource", "required": false },
+    { "key": "purpose", "label_en": "Purpose of certificate", "label_hi": "प्रमाण पत्र का उद्देश्य", "type": "text", "profileField": null, "required": true }
+  ],
+  "submission": {
+    "mode_en": "Online at your state e-District portal, or offline at the Tehsil / SDM office.",
+    "mode_hi": "अपने राज्य के ई-डिस्ट्रिक्ट पोर्टल पर ऑनलाइन, या तहसील / एसडीएम कार्यालय में ऑफलाइन।",
+    "note_en": "SahajSetu prepares everything but you submit on the official channel yourself — we never submit on your behalf.",
+    "note_hi": "सहजसेतु सब कुछ तैयार करता है लेकिन आधिकारिक माध्यम पर आवेदन आप स्वयं जमा करते हैं — हम आपकी ओर से कभी जमा नहीं करते।"
+  },
+  "corpusRef": "income-certificate"
+}

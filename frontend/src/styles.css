@@ -1,0 +1,126 @@
+/* SahajSetu global styles — CitizenOS dark theme: calm, high-contrast, readable. */
+
+:root {
+  --bg: #0e1320;            /* page background */
+  --panel: #171e2e;         /* sidebar / raised panels */
+  --card: #1a2233;          /* cards */
+  --card-hover: #202a3f;
+  --border: #2a3550;
+  --ink: #e8ecf4;           /* primary text */
+  --muted: #8b96ab;         /* secondary text */
+  --saffron: #f08c1e;       /* primary accent (action) */
+  --saffron-soft: #3a2a14;
+  --green: #3ecf72;         /* success */
+  --green-soft: #12301e;
+  --blue: #5b9dff;          /* info */
+  --blue-soft: #16243d;
+  --warn: #e8b23a;
+  --warn-soft: #33270f;
+  --danger: #ef5f6b;
+  --danger-soft: #351319;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  line-height: 1.55;
+}
+
+h1, h2, h3 { color: var(--ink); margin: 0 0 .5rem; font-weight: 600; }
+h1 { font-size: 1.45rem; }
+h2 { font-size: 1.1rem; }
+
+a { color: var(--blue); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+button {
+  font: inherit;
+  cursor: pointer;
+  border: none;
+  border-radius: 8px;
+  padding: .55rem 1.1rem;
+  transition: filter .15s;
+}
+
+.btn-primary { background: var(--saffron); color: #14100a; font-weight: 600; }
+.btn-primary:hover { filter: brightness(1.08); }
+.btn-secondary { background: transparent; color: var(--ink); border: 1px solid var(--border); }
+.btn-secondary:hover { background: var(--card-hover); }
+.btn-primary:disabled, .btn-secondary:disabled { opacity: .45; cursor: not-allowed; }
+
+input, select, textarea {
+  font: inherit;
+  width: 100%;
+  padding: .55rem .7rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--panel);
+  color: var(--ink);
+}
+input::placeholder, textarea::placeholder { color: var(--muted); }
+input:focus, select:focus, textarea:focus { outline: 1px solid var(--saffron); }
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 1.15rem 1.25rem;
+  margin-bottom: 1rem;
+}
+
+.container { max-width: 980px; margin: 0 auto; padding: 1.5rem 1.25rem 4rem; }
+
+.badge {
+  display: inline-block;
+  padding: .14rem .6rem;
+  border-radius: 999px;
+  font-size: .78rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.badge.eligible        { background: var(--green-soft); color: var(--green); }
+.badge.not-eligible    { background: var(--danger-soft); color: var(--danger); }
+.badge.needs-info      { background: var(--warn-soft); color: var(--warn); }
+.badge.processing      { background: var(--blue-soft); color: var(--blue); }
+.badge.processed       { background: var(--green-soft); color: var(--green); }
+.badge.failed          { background: var(--danger-soft); color: var(--danger); }
+.badge.preparing       { background: var(--warn-soft); color: var(--warn); }
+.badge.ready-to-submit { background: var(--blue-soft); color: var(--blue); }
+.badge.submitted       { background: var(--blue-soft); color: var(--blue); }
+.badge.under-review    { background: var(--blue-soft); color: var(--blue); }
+.badge.completed       { background: var(--green-soft); color: var(--green); }
+.badge.rejected        { background: var(--danger-soft); color: var(--danger); }
+
+.muted { color: var(--muted); font-size: .9rem; }
+.error-text { color: var(--danger); font-size: .9rem; }
+
+.field-label { font-weight: 600; font-size: .88rem; margin-bottom: .2rem; display: block; color: var(--ink); }
+.form-row { margin-bottom: .9rem; }
+
+/* Alert strips (Needs attention, blocked banners) */
+.alert {
+  border-radius: 10px;
+  padding: .7rem .9rem;
+  margin: .5rem 0;
+  border: 1px solid var(--border);
+  font-size: .92rem;
+}
+.alert.warn { background: var(--warn-soft); border-color: #55431c; color: var(--warn); }
+.alert.info { background: var(--blue-soft); border-color: #27447a; color: var(--blue); }
+.alert.success { background: var(--green-soft); border-color: #1d5c36; color: var(--green); }
+
+/* Chips (profile facts on Schemes) */
+.chip {
+  display: inline-block;
+  background: var(--blue-soft);
+  color: var(--blue);
+  border-radius: 999px;
+  padding: .18rem .7rem;
+  font-size: .8rem;
+  font-weight: 600;
+  margin: 0 .35rem .35rem 0;
+}

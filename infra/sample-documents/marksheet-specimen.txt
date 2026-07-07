@@ -1,0 +1,19 @@
+BOARD OF SECONDARY EDUCATION (SPECIMEN)
+Senior Secondary Examination — Statement of Marks
+(Dummy data — for testing the OCR/extraction lane)
+
+Name: Abhishek Kumar
+Father's Name: Rajesh Kumar
+Date of Birth: 15/08/2002
+Course: Senior Secondary (Class 12), Science
+
+Institute: Government Senior Secondary School, Jaipur
+
+Subjects and marks:
+Physics        78 / 100
+Chemistry      81 / 100
+Mathematics    85 / 100
+English        72 / 100
+Hindi          88 / 100
+
+Result: PASS, First Division

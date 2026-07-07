@@ -1,0 +1,40 @@
+server:
+  port: 8085
+  error:
+    include-message: always
+
+spring:
+  application:
+    name: application-service
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/sahajsetu_application}
+    username: ${DB_USER:sahajsetu}
+    password: ${DB_PASSWORD:sahajsetu}
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP:localhost:9092}
+    consumer:
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      auto-offset-reset: earliest
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.apache.kafka.common.serialization.StringSerializer
+      acks: all
+      retries: 3
+
+sahajsetu:
+  jwt:
+    secret: ${JWT_SECRET:change-me-in-production-this-is-a-dev-only-secret-key!}
+  internal:
+    token: ${INTERNAL_TOKEN:dev-internal-token}
+  # Same config files the eligibility engine reads — a government service is one data
+  # object consumed by every part of the platform. (Phase 2 later: Config Server.)
+  config-dir: ${SERVICE_CONFIG_DIR:../../service-configs}
+  clients:
+    document-url: ${DOCUMENT_URL:http://localhost:8083}
+  deadlines:
+    remind-within-days: 7

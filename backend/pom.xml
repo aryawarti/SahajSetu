@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Aggregator only: lets you build/test all four services with one command
+  (run from this folder):  mvn clean package
+
+  Each service remains an independent Maven project with its own Spring Boot
+  parent — independently buildable and deployable, as microservices should be.
+  This file just saves keystrokes and makes IDE import easy (open `backend/`
+  and all four modules appear).
+-->
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <groupId>com.sahajsetu</groupId>
+    <artifactId>sahajsetu-backend</artifactId>
+    <version>0.1.0</version>
+    <packaging>pom</packaging>
+    <name>SahajSetu Backend (aggregator)</name>
+
+    <modules>
+        <module>identity-service</module>
+        <module>eligibility-service</module>
+        <module>document-service</module>
+        <module>ai-orchestrator</module>
+    </modules>
+</project>

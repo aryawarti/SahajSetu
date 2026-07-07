@@ -1,0 +1,28 @@
+server:
+  port: 8082
+
+spring:
+  application:
+    name: eligibility-service
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+
+sahajsetu:
+  jwt:
+    secret: ${JWT_SECRET:change-me-in-production-this-is-a-dev-only-secret-key!}
+  internal:
+    token: ${INTERNAL_TOKEN:dev-internal-token}
+  # Where the government services live — AS DATA. Adding a service = adding a JSON
+  # file here + a corpus file. No engine code changes, ever.
+  config-dir: ${SERVICE_CONFIG_DIR:../../service-configs}
+  clients:
+    identity-url: ${IDENTITY_URL:http://localhost:8081}
+    document-url: ${DOCUMENT_URL:http://localhost:8083}
+    ai-url: ${AI_URL:http://localhost:8084}
+  cache:
+    # Short TTL because Phase 1 has no profile.updated events yet.
+    # PHASE-2: subscribe to profile.updated / service.config.changed and evict
+    # explicitly instead of relying on TTL (event-driven invalidation).
+    verdict-ttl-seconds: 60

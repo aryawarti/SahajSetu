@@ -1,0 +1,66 @@
+{
+  "serviceId": "post-matric-scholarship",
+  "domain": "welfare",
+  "issuesDocumentType": null,
+  "deadline": "2026-08-31",
+  "labels": {
+    "name_en": "Post-Matric Scholarship",
+    "name_hi": "पोस्ट-मैट्रिक छात्रवृत्ति",
+    "description_en": "Central government scholarship for students studying after class 10, from families with limited income. Covers course fees and maintenance allowance.",
+    "description_hi": "कक्षा 10 के बाद पढ़ने वाले, सीमित आय वाले परिवारों के विद्यार्थियों के लिए केंद्र सरकार की छात्रवृत्ति। पाठ्यक्रम शुल्क और निर्वाह भत्ता शामिल।"
+  },
+  "eligibilityRules": [
+    {
+      "field": "isStudent",
+      "op": "==",
+      "value": true,
+      "reason_en": "The scholarship is only for students currently enrolled in a post-matric (after class 10) course.",
+      "reason_hi": "यह छात्रवृत्ति केवल उन विद्यार्थियों के लिए है जो वर्तमान में पोस्ट-मैट्रिक (कक्षा 10 के बाद) पाठ्यक्रम में नामांकित हैं।"
+    },
+    {
+      "field": "annualIncome",
+      "op": "<",
+      "value": 250000,
+      "reason_en": "Annual family income must be below ₹2,50,000.",
+      "reason_hi": "वार्षिक पारिवारिक आय ₹2,50,000 से कम होनी चाहिए।"
+    },
+    {
+      "field": "category",
+      "op": "in",
+      "value": ["SC", "ST", "OBC"],
+      "reason_en": "This scheme is for students of SC, ST or OBC categories (other categories have separate schemes).",
+      "reason_hi": "यह योजना SC, ST या OBC वर्ग के विद्यार्थियों के लिए है (अन्य वर्गों के लिए अलग योजनाएँ हैं)।"
+    }
+  ],
+  "requiredDocuments": [
+    { "type": "aadhaar", "name_en": "Aadhaar Card", "name_hi": "आधार कार्ड" },
+    { "type": "income_certificate", "name_en": "Income Certificate (from revenue department)", "name_hi": "आय प्रमाण पत्र (राजस्व विभाग से)" },
+    { "type": "caste_certificate", "name_en": "Caste Certificate", "name_hi": "जाति प्रमाण पत्र" },
+    { "type": "marksheet", "name_en": "Last examination marksheet", "name_hi": "पिछली परीक्षा की अंकतालिका" },
+    { "type": "bank_passbook", "name_en": "Bank passbook (account in student's name)", "name_hi": "बैंक पासबुक (विद्यार्थी के नाम का खाता)" },
+    { "type": "admission_proof", "name_en": "Current course admission proof / fee receipt", "name_hi": "वर्तमान पाठ्यक्रम का प्रवेश प्रमाण / शुल्क रसीद" }
+  ],
+  "processSteps": [
+    { "step": 1, "text_en": "Gather the documents in your checklist. If you don't have an Income Certificate yet, apply for that first — this application is blocked without it.", "text_hi": "चेकलिस्ट के दस्तावेज़ इकट्ठा करें। यदि आपके पास आय प्रमाण पत्र नहीं है, तो पहले उसके लिए आवेदन करें — उसके बिना यह आवेदन अटक जाएगा।" },
+    { "step": 2, "text_en": "Register on the National Scholarship Portal (scholarships.gov.in) during the application window.", "text_hi": "आवेदन अवधि में राष्ट्रीय छात्रवृत्ति पोर्टल (scholarships.gov.in) पर पंजीकरण करें।" },
+    { "step": 3, "text_en": "Fill the online form using the pre-filled draft below, upload documents, and submit.", "text_hi": "नीचे दिए गए पहले से भरे ड्राफ्ट की मदद से ऑनलाइन फॉर्म भरें, दस्तावेज़ अपलोड करें और जमा करें।" },
+    { "step": 4, "text_en": "Get the application verified by your institute before the deadline; track status on the portal.", "text_hi": "समय सीमा से पहले अपने संस्थान से आवेदन सत्यापित कराएँ; पोर्टल पर स्थिति देखें।" }
+  ],
+  "formSchema": [
+    { "key": "studentName", "label_en": "Student full name", "label_hi": "विद्यार्थी का पूरा नाम", "type": "text", "profileField": "name", "required": true },
+    { "key": "dateOfBirth", "label_en": "Date of birth", "label_hi": "जन्म तिथि", "type": "date", "profileField": "dob", "required": true },
+    { "key": "category", "label_en": "Category (SC/ST/OBC)", "label_hi": "वर्ग (SC/ST/OBC)", "type": "text", "profileField": "category", "required": true },
+    { "key": "annualIncome", "label_en": "Annual family income (₹)", "label_hi": "वार्षिक पारिवारिक आय (₹)", "type": "number", "profileField": "annualIncome", "required": true },
+    { "key": "courseName", "label_en": "Current course", "label_hi": "वर्तमान पाठ्यक्रम", "type": "text", "profileField": "courseName", "required": true },
+    { "key": "instituteName", "label_en": "Institute name", "label_hi": "संस्थान का नाम", "type": "text", "profileField": "instituteName", "required": true },
+    { "key": "bankAccount", "label_en": "Bank account number", "label_hi": "बैंक खाता संख्या", "type": "text", "profileField": "bankAccount", "required": true },
+    { "key": "ifsc", "label_en": "IFSC code", "label_hi": "IFSC कोड", "type": "text", "profileField": "ifsc", "required": true }
+  ],
+  "submission": {
+    "mode_en": "Online only, on the National Scholarship Portal (scholarships.gov.in) during the open window.",
+    "mode_hi": "केवल ऑनलाइन, राष्ट्रीय छात्रवृत्ति पोर्टल (scholarships.gov.in) पर आवेदन अवधि के दौरान।",
+    "note_en": "SahajSetu prepares everything but you submit on the official portal yourself — we never submit on your behalf.",
+    "note_hi": "सहजसेतु सब कुछ तैयार करता है लेकिन आधिकारिक पोर्टल पर आवेदन आप स्वयं जमा करते हैं — हम आपकी ओर से कभी जमा नहीं करते।"
+  },
+  "corpusRef": "post-matric-scholarship"
+}

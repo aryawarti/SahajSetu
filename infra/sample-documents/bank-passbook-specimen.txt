@@ -1,0 +1,9 @@
+STATE BANK SPECIMEN BRANCH — PASSBOOK (front page)
+(Dummy data — for testing the OCR/extraction lane)
+
+Name: Abhishek Kumar
+Address: 12 Gandhi Nagar, Malviya Marg, Jaipur 302017
+Account Number: 358912045671
+IFSC: SBIN0031456
+Branch: Malviya Nagar, Jaipur
+Account type: Savings (Aadhaar seeded, DBT enabled)

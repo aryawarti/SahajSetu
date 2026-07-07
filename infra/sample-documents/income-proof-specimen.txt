@@ -1,0 +1,18 @@
+SELF-DECLARATION OF FAMILY INCOME
+(Specimen document with dummy data — for testing the OCR/extraction lane)
+
+Name: Abhishek Kumar
+Father's Name: Rajesh Kumar
+Date of Birth: 15/08/2002
+Gender: Male
+Address: 12 Gandhi Nagar, Malviya Marg, Jaipur 302017
+State: Rajasthan
+Category: OBC
+
+I hereby declare that the total annual family income from all sources is:
+Annual Family Income: Rs 1,80,000
+
+Main source of income: Agriculture and daily wages.
+
+Signature: (specimen)
+Date: 01/04/2026
