@@ -52,13 +52,20 @@ public class DocumentProcessedListener {
         }
 
         UUID citizenId = UUID.fromString(event.get("citizenId").asText());
+
+        // The verified lane (DigiLocker) carries full trust; the OCR lane carries
+        // its confidence scores and goes through confirm-before-trust.
+        ProfileField.Source source = "DIGILOCKER".equals(event.path("source").asText())
+                ? ProfileField.Source.DIGILOCKER
+                : ProfileField.Source.DOCUMENT;
+
         List<ExtractedFieldDto> fields = new ArrayList<>();
         for (JsonNode field : event.get("extractedFields")) {
             fields.add(new ExtractedFieldDto(
                     field.get("key").asText(),
                     field.get("value").asText(),
                     field.get("confidence").asDouble(),
-                    ProfileField.Source.DOCUMENT));
+                    source));
         }
 
         profileService.mergeExtractedFields(citizenId, fields);

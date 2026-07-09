@@ -22,14 +22,15 @@ public record DocumentProcessedEvent(
         UUID citizenId,
         UUID documentId,
         String documentType,
+        String source,               // UPLOAD (OCR lane) or DIGILOCKER (verified lane)
         List<FieldExtractor.ExtractedField> extractedFields,
         Instant occurredAt
 ) {
     public static final String TOPIC = "document.processed";
 
     public static DocumentProcessedEvent of(UUID citizenId, UUID documentId, String documentType,
-                                            List<FieldExtractor.ExtractedField> fields) {
+                                            String source, List<FieldExtractor.ExtractedField> fields) {
         return new DocumentProcessedEvent(UUID.randomUUID(), citizenId, documentId,
-                documentType, fields, Instant.now());
+                documentType, source, fields, Instant.now());
     }
 }

@@ -74,7 +74,8 @@ public class DocumentProcessingService {
             log.info("Document {} processed: {} field(s) extracted", documentId, fields.size());
 
             eventPublisher.publish(DocumentProcessedEvent.of(
-                    document.getCitizenId(), document.getId(), document.getType(), fields));
+                    document.getCitizenId(), document.getId(), document.getType(),
+                    document.getSource().name(), fields));
         } catch (Exception e) {
             // The citizen sees FAILED + the reason in their vault, and can re-upload.
             log.error("Processing failed for document {}: {}", documentId, e.getMessage());

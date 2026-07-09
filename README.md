@@ -61,6 +61,13 @@ Per spec §15 — the working spine:
 - **Angular frontend** — login → dashboard → schemes → apply journey
   (eligibility → checklist → pre-filled form) → vault, with the floating assistant.
 
+**Phase 2.5 (built):** **DigiLocker verified lane** — full consent→fetch flow against a
+built-in sandbox simulator (production DigiLocker API access is gated to registered
+organizations; swapping in the real API touches one adapter method). Fetched documents
+arrive issuer-verified: no OCR, full confidence, top of the trust order. Plus **voice
+input** (browser Web Speech API, Hindi + English) on the Home intent bar and the
+assistant, an upgraded chatbot UI, and consistent full-app language switching.
+
 **Phase 2 (built):** Kafka event backbone (`document.processed`,
 `application.status.changed`, `application.deadline.approaching`) with idempotent
 consumers; **Application Service** (status timeline, live checklist, config-driven

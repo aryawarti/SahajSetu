@@ -36,7 +36,8 @@ and be able to whiteboard every component from memory (spec §19).
 | 5. UI revamp — CitizenOS dark shell, Home (intent bar, quick actions, in-progress, needs-attention), Track page with stepper + timeline | ✅ BUILT |
 | 6. API Gateway (Spring Cloud Gateway :8080) — single entry, JWT at the edge, one URL in `api.ts` | ⬜ NEXT |
 | 7. Config Server + Eureka discovery | ⬜ |
-| 8. DigiLocker lane (OAuth2 sandbox) behind the DocumentSource seam | ⬜ |
+| 8. DigiLocker verified lane — full consent→fetch→verified-fields flow against a built-in **sandbox simulator** (production API is gated to registered orgs; real adapter = one class swap in `DigiLockerService.fetchFromIssuer`) | ✅ SIMULATED |
+| 8b. Voice input (Web Speech API, hi-IN/en-IN) on Home intent bar + assistant; chatbot UI upgrade (welcome, suggestions, typing indicator) | ✅ BUILT |
 | 9. Full proof set (~8–10 services) via config + corpus only | ⬜ |
 | 10. Cache hardening — `profile.updated` / `service.config.changed` events evict Redis instead of TTL | ⬜ |
 | 11. Cross-document mismatch detection ("Ramesh K" vs "Ramesh Kumar") surfaced as a fix suggestion | ⬜ |

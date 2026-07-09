@@ -49,7 +49,23 @@ Prerequisite: the Phase 1 checklist passes. Run `docker compose up -d --build`
 - [ ] Apply page shows the journey stepper and checklist counter ("3 of 4 ready")
 - [ ] Everything still works in Hindi (notifications arrive bilingual)
 
-## G. Interview whiteboard additions
+## G. DigiLocker verified lane (simulator)
+
+- [ ] My Documents shows the DigiLocker card → Connect → consent modal lists 4 documents
+- [ ] Allow & fetch → documents appear instantly with the green "DigiLocker ✓" badge (no OCR, no PROCESSING state)
+- [ ] Home profile: fetched fields (name, dob, address, state, category…) show source DIGILOCKER · 100% · ✓ — verified WITHOUT citizen confirmation (issuer trust)
+- [ ] Trust precedence: a later manual upload does NOT overwrite a DigiLocker-verified field (DIGILOCKER > DOCUMENT > MANUAL)
+- [ ] Fetching caste_certificate + marksheet advances the scholarship checklist / can unblock it (events flow through the same pipeline as uploads)
+
+## H. Voice + chatbot
+
+- [ ] Chrome/Edge: mic button on Home intent bar — speak "मुझे छात्रवृत्ति चाहिए" (in Hindi mode) → routed to the scholarship
+- [ ] Mic on the assistant works in both languages; mic pulses red while listening
+- [ ] Assistant shows welcome message + 3 suggested questions; clicking one asks it
+- [ ] Typing indicator (animated dots) while the model thinks; friendly error if the AI engine is down
+- [ ] Language toggle now reloads the app — scheme names, checklists, reasons, notifications ALL switch language consistently
+
+## I. Interview whiteboard additions
 
 Explain without looking:
 - [ ] Why at-least-once delivery forces idempotent consumers, and the two dedup styles used (ledger table in identity; unique eventId column in notification; naturally-idempotent recheck in application)

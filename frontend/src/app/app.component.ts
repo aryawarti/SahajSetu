@@ -34,7 +34,7 @@ import { AssistantComponent } from './shared/assistant.component';
           </nav>
 
           <div class="sidebar-footer">
-            <button class="lang-toggle" (click)="i18n.toggle()">
+            <button class="lang-toggle" (click)="switchLanguage()">
               {{ i18n.lang() === 'en' ? 'हिंदी' : 'English' }}
             </button>
             <button class="btn-secondary" (click)="logout()">{{ i18n.t('nav.logout') }}</button>
@@ -96,6 +96,17 @@ export class AppComponent {
   readonly auth = inject(AuthService);
   readonly i18n = inject(LanguageService);
   private router = inject(Router);
+
+  /**
+   * Language switch reloads the page: UI labels would switch instantly anyway,
+   * but scheme names, rule reasons, checklists and notifications are rendered
+   * by the BACKEND in the active language (X-Language header) — a full reload
+   * guarantees every piece of content is refetched consistently.
+   */
+  switchLanguage(): void {
+    this.i18n.toggle();
+    window.location.reload();
+  }
 
   logout(): void {
     this.auth.logout();

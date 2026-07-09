@@ -6,6 +6,7 @@ import { API } from '../core/api';
 import { AssistantBus } from '../core/assistant-bus.service';
 import { AuthService } from '../core/auth.service';
 import { LanguageService } from '../core/language.service';
+import { SpeechService } from '../core/speech.service';
 import { AppNotification, Application, IntentResult, ProfileField } from '../core/models';
 
 /**
@@ -24,8 +25,11 @@ import { AppNotification, Application, IntentResult, ProfileField } from '../cor
       <h1>{{ i18n.t('home.namaste') }}, {{ firstName() }}</h1>
       <p class="muted">{{ i18n.t('home.whatToday') }}</p>
 
-      <!-- Intent bar: the signature "tell me your problem" entry point -->
+      <!-- Intent bar: the signature "tell me your problem" entry point (type OR speak) -->
       <form class="intent-bar" (ngSubmit)="classify()">
+        <button type="button" class="mic" [class.listening]="speech.listening()"
+                [disabled]="!speech.supported" [title]="i18n.t('voice.tip')"
+                (click)="voice()">🎤</button>
         <input [placeholder]="i18n.t('home.searchPlaceholder')" [(ngModel)]="intentText"
                name="intent" autocomplete="off" [disabled]="classifying()" />
         <button class="btn-primary" type="submit" [disabled]="classifying() || !intentText.trim()">
@@ -125,6 +129,10 @@ import { AppNotification, Application, IntentResult, ProfileField } from '../cor
     .intent-bar { display: flex; gap: .6rem; margin: .8rem 0 1.2rem; }
     .intent-bar input { font-size: 1rem; padding: .75rem .9rem; }
     .intent-bar button { font-size: 1.1rem; padding: 0 1.2rem; }
+    .mic { background: var(--panel); border: 1px solid var(--border); }
+    .mic.listening { background: var(--danger-soft); border-color: var(--danger); animation: pulse 1s infinite; }
+    .mic:disabled { opacity: .35; }
+    @keyframes pulse { 50% { filter: brightness(1.4); } }
     .quick-actions { display: flex; gap: .8rem; margin-bottom: 1rem; flex-wrap: wrap; }
     .qa { flex: 1; min-width: 160px; text-align: left; font-weight: 600; color: var(--ink);
           padding: .95rem 1rem; margin-bottom: 0; }
@@ -149,6 +157,7 @@ import { AppNotification, Application, IntentResult, ProfileField } from '../cor
 export class DashboardComponent {
   readonly i18n = inject(LanguageService);
   readonly auth = inject(AuthService);
+  readonly speech = inject(SpeechService);
   private http = inject(HttpClient);
   private router = inject(Router);
   private assistantBus = inject(AssistantBus);
@@ -174,6 +183,14 @@ export class DashboardComponent {
       .subscribe({ next: apps => this.applications.set(apps.slice(0, 4)), error: () => {} });
     this.http.get<AppNotification[]>(`${API.notification}/notifications/me`)
       .subscribe({ next: notes => this.attention.set(notes.filter(n => !n.read).slice(0, 4)), error: () => {} });
+  }
+
+  /** Voice input: speak the problem instead of typing it (hi-IN / en-IN). */
+  voice(): void {
+    this.speech.listen(this.i18n.lang(), transcript => {
+      this.intentText = transcript;
+      this.classify();
+    });
   }
 
   /** The intent bar: SERVICE → go apply; QUESTION → hand to the assistant; else show reply. */
